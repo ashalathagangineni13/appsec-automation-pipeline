@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local database
+app/app.db
+
+# Environment variables
+.env
+
+# IDE
+.vscode/

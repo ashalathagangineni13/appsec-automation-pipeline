@@ -45,3 +45,30 @@ jobs:
           path: reports/semgrep-ci.json
           if-no-files-found: warn
           retention-days: 14
+
+  trivy:
+    name: Trivy - Dependency Vulnerability Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln
+          format: json
+          output: trivy-results.json
+          exit-code: '0'
+
+      - name: Upload Trivy report
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: trivy-security-report
+          path: trivy-results.json
+          if-no-files-found: warn
+          retention-days: 14
